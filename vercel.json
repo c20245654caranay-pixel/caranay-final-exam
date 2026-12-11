@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "npm --prefix my-astro-project install",
+  "buildCommand": "npm --prefix my-astro-project run build",
+  "outputDirectory": "my-astro-project/dist"
+}
