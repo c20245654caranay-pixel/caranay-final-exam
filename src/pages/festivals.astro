@@ -3,6 +3,7 @@ import FestivalCard from "../components/FestivalCard.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Section from "../components/Section.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
+import ScrollProgress from "../components/ScrollProgress.astro";
 import { festivals } from "../data/festivals";
 import "../styles/global.css";
 
@@ -41,6 +42,7 @@ const tips = [
 		<title>Festivals | Bacolod City</title>
 	</head>
 	<body>
+		<ScrollProgress />
 		<header class="site-header">
 			<a class="brand" href="/" aria-label="Bacolod travel guide home">
 				<span>BA</span>
@@ -64,7 +66,7 @@ const tips = [
 				description="Experience the color, music, and traditions that bring the City of Smiles to life throughout the year."
 			/>
 
-			<Section class="festival-grid" labelledBy="festivals-title">
+			<Section class="festival-grid reveal" labelledBy="festivals-title">
 				<h2 id="festivals-title" class="sr-only">Bacolod festivals</h2>
 				{
 					festivals.map((festival, index) => (
@@ -73,7 +75,7 @@ const tips = [
 				}
 			</Section>
 
-			<section class="festival-gallery" aria-labelledby="gallery-title">
+			<section class="festival-gallery reveal" aria-labelledby="gallery-title">
 				<div class="gallery-heading">
 					<p class="kicker">Festival gallery</p>
 					<h2 id="gallery-title">Color, culture & celebration</h2>
@@ -99,7 +101,7 @@ const tips = [
 				</div>
 			</section>
 
-			<Section class="calendar" labelledBy="calendar-title">
+			<Section class="calendar reveal" labelledBy="calendar-title">
 				<div>
 					<p class="kicker">Plan your visit</p>
 					<h2 id="calendar-title">Annual cultural calendar</h2>
@@ -119,7 +121,7 @@ const tips = [
 				</ol>
 			</Section>
 
-			<Section class="tips" labelledBy="tips-title">
+			<Section class="tips reveal" labelledBy="tips-title">
 				<div>
 					<p class="kicker">Visitor etiquette</p>
 					<h2 id="tips-title">Travel tips</h2>
@@ -136,6 +138,10 @@ const tips = [
 		</footer>
 	</body>
 </html>
+
+<script>
+	import "../scripts/animations.js";
+</script>
 
 <style>
 	:root {

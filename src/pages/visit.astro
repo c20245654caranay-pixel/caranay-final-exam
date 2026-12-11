@@ -2,6 +2,7 @@
 import ContactForm from "../components/ContactForm.astro";
 import PageHeader from "../components/PageHeader.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
+import ScrollProgress from "../components/ScrollProgress.astro";
 import "../styles/global.css";
 
 const visitorInfo = [
@@ -41,6 +42,7 @@ const officeHours = [
 		<title>Visit | Bacolod City</title>
 	</head>
 	<body>
+		<ScrollProgress />
 		<header class="site-header">
 			<a class="brand" href="/" aria-label="Bacolod travel guide home">
 				<span>BA</span>
@@ -64,7 +66,7 @@ const officeHours = [
 				description="Find practical travel information, local tourism support, and a simple way to send your questions before you arrive."
 			/>
 
-			<section class="visitor-info" aria-label="Practical visitor information">
+			<section class="visitor-info reveal" aria-label="Practical visitor information">
 				{
 					visitorInfo.map((item, index) => (
 						<article>
@@ -76,7 +78,7 @@ const officeHours = [
 				}
 			</section>
 
-			<section class="tourism-desk" aria-labelledby="tourism-title">
+			<section class="tourism-desk reveal" aria-labelledby="tourism-title">
 				<div class="desk-intro">
 					<p class="kicker">Tourism inquiry</p>
 					<h2 id="tourism-title">Visitor information desk</h2>
@@ -110,6 +112,10 @@ const officeHours = [
 		</footer>
 	</body>
 </html>
+
+<script>
+	import "../scripts/animations.js";
+</script>
 
 <style>
 	:root {

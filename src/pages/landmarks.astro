@@ -3,6 +3,7 @@ import LandmarkCard from "../components/LandmarkCard.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Section from "../components/Section.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
+import ScrollProgress from "../components/ScrollProgress.astro";
 import { landmarks } from "../data/landmarks";
 import "../styles/global.css";
 ---
@@ -19,6 +20,7 @@ import "../styles/global.css";
 		<title>Landmarks | Bacolod City</title>
 	</head>
 	<body>
+		<ScrollProgress />
 		<header class="site-header">
 			<a class="brand" href="/" aria-label="Bacolod travel guide home">
 				<span>BA</span>
@@ -42,7 +44,7 @@ import "../styles/global.css";
 				description="Catalog the heritage sites, landmarks, and natural attractions that make Bacolod unforgettable."
 			/>
 
-			<Section class="landmark-grid" labelledBy="landmarks-title">
+			<Section class="landmark-grid reveal" labelledBy="landmarks-title">
 				<h2 id="landmarks-title" class="sr-only">Bacolod landmarks</h2>
 				{
 					landmarks.map((landmark, index) => (
@@ -58,6 +60,10 @@ import "../styles/global.css";
 		</footer>
 	</body>
 </html>
+
+<script>
+	import "../scripts/animations.js";
+</script>
 
 <style>
 	:root {

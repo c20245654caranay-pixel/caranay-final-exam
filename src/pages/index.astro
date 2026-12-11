@@ -1,5 +1,6 @@
 ---
 import ThemeToggle from "../components/ThemeToggle.astro";
+import ScrollProgress from "../components/ScrollProgress.astro";
 import { festivals } from "../data/festivals";
 import { landmarks } from "../data/landmarks";
 import "../styles/global.css";
@@ -87,6 +88,7 @@ const featuredHighlights = [
 		<title>Bacolod — The City of Smiles</title>
 	</head>
 	<body>
+		<ScrollProgress />
 		<header class="site-header">
 			<a class="brand" href="#top" aria-label="Bacolod travel guide home">
 				<span>BA</span>
@@ -114,7 +116,7 @@ const featuredHighlights = [
 				</div>
 			</section>
 
-			<section class="highlight-preview" aria-labelledby="highlight-title">
+			<section class="highlight-preview reveal" aria-labelledby="highlight-title">
 				<div class="highlight-heading">
 					<p class="kicker">Featured highlights</p>
 					<h2 id="highlight-title">A glimpse of Bacolod</h2>
@@ -134,7 +136,7 @@ const featuredHighlights = [
 				</div>
 			</section>
 
-			<section class="destination" id="destination" aria-labelledby="destination-title">
+			<section class="destination reveal" id="destination" aria-labelledby="destination-title">
 				<div class="section-number">{destination.number}</div>
 				<div class="destination-heading">
 					<p class="kicker">Destination spotlight</p>
@@ -171,7 +173,7 @@ const featuredHighlights = [
 				</div>
 			</section>
 
-			<section class="feature" id="features" aria-labelledby="feature-title">
+			<section class="feature reveal" id="features" aria-labelledby="feature-title">
 				<div class="feature-image">
 					<img
 						src="/masskara-feature.png"
@@ -195,7 +197,7 @@ const featuredHighlights = [
 				</div>
 			</section>
 
-			<section class="gallery" id="gallery" aria-labelledby="gallery-title">
+			<section class="gallery reveal" id="gallery" aria-labelledby="gallery-title">
 				<div class="section-heading">
 					<p class="kicker">Through the lens</p>
 					<h2 id="gallery-title">A city in motion</h2>
@@ -219,7 +221,7 @@ const featuredHighlights = [
 				</div>
 			</section>
 
-			<section class="history" id="history" aria-labelledby="history-title">
+			<section class="history reveal" id="history" aria-labelledby="history-title">
 				<div class="history-intro">
 					<p class="kicker">Past to present</p>
 					<h2 id="history-title">The story<br />behind the smile.</h2>
@@ -251,6 +253,10 @@ const featuredHighlights = [
 		</footer>
 	</body>
 </html>
+
+<script>
+	import "../scripts/animations.js";
+</script>
 
 <style>
 	:root {
