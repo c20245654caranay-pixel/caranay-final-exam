@@ -25,7 +25,7 @@ export const festivals: Festival[] = [
 		season: "January–February",
 		description:
 			"Bacolod's Chinese New Year celebration featuring lanterns, dragon dances, cultural performances, and Filipino-Chinese heritage.",
-		image: null,
+		image: "/bacolaodiat-festival.png",
 	},
 	{
 		name: "Tapsanay Festival",
