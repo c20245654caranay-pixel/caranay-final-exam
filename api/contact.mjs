@@ -1,5 +1,3 @@
-import nodemailer from "nodemailer";
-
 const jsonResponse = (body, status) =>
 	new Response(JSON.stringify(body), {
 		status,
@@ -15,12 +13,12 @@ export default {
 			return jsonResponse({ error: "Method not allowed." }, 405);
 		}
 
-		const gmailUser = process.env.GMAIL_USER;
-		const gmailAppPassword = process.env.GMAIL_APP_PASSWORD;
-		const recipient = process.env.CONTACT_TO_EMAIL || gmailUser;
+		const apiKey = process.env.RESEND_API_KEY;
+		const recipient = process.env.CONTACT_TO_EMAIL;
+		const from = process.env.RESEND_FROM_EMAIL || "Bacolod Website <onboarding@resend.dev>";
 
-		if (!gmailUser || !gmailAppPassword || !recipient) {
-			console.error("Gmail contact form environment variables are missing.");
+		if (!apiKey || !recipient) {
+			console.error("Resend contact form environment variables are missing.");
 			return jsonResponse(
 				{ error: "Email delivery is not configured. Please try again later." },
 				503,
@@ -47,22 +45,30 @@ export default {
 			return jsonResponse({ error: "Please provide a valid name, email, and message." }, 400);
 		}
 
-		const transporter = nodemailer.createTransport({
-			service: "gmail",
-			auth: {
-				user: gmailUser,
-				pass: gmailAppPassword,
-			},
-		});
-
 		try {
-			await transporter.sendMail({
-				from: `"Bacolod Website" <${gmailUser}>`,
-				to: recipient,
-				replyTo: `"${name}" <${email}>`,
-				subject: `New Bacolod inquiry from ${name}`,
-				text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+			const response = await fetch("https://api.resend.com/emails", {
+				method: "POST",
+				headers: {
+					Authorization: `Bearer ${apiKey}`,
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify({
+					from,
+					to: [recipient],
+					reply_to: email,
+					subject: `New Bacolod inquiry from ${name}`,
+					text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+				}),
 			});
+
+			if (!response.ok) {
+				const details = await response.text();
+				console.error("Resend rejected the contact inquiry.", response.status, details);
+				return jsonResponse(
+					{ error: "Your message could not be sent. Please try again later." },
+					502,
+				);
+			}
 		} catch (error) {
 			console.error("Failed to send contact inquiry.", error);
 			return jsonResponse(
