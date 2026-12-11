@@ -1,0 +1,67 @@
+<form>
+	<label>
+		Name
+		<input name="name" type="text" autocomplete="name" required />
+	</label>
+	<label>
+		Email
+		<input name="email" type="email" autocomplete="email" required />
+	</label>
+	<label>
+		How can we help?
+		<textarea name="message" rows="5" required></textarea>
+	</label>
+	<button type="submit">Send inquiry</button>
+</form>
+
+<style>
+	form {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	label {
+		display: grid;
+		gap: 0.5rem;
+		font-size: 0.72rem;
+		font-weight: 800;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	input,
+	textarea {
+		width: 100%;
+		padding: 0.85rem;
+		border: 1px solid var(--form-line);
+		border-radius: 0;
+		color: var(--paper);
+		background: transparent;
+		font: inherit;
+		text-transform: none;
+	}
+
+	input:focus,
+	textarea:focus {
+		border-color: var(--highlight);
+		outline: none;
+	}
+
+	button {
+		width: fit-content;
+		padding: 0.9rem 1.25rem;
+		border: 1px solid var(--highlight);
+		color: var(--ink);
+		background: var(--highlight);
+		font-size: 0.72rem;
+		font-weight: 800;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		cursor: pointer;
+	}
+
+	button:hover {
+		color: var(--paper);
+		background: transparent;
+	}
+</style>

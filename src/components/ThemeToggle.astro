@@ -1,0 +1,52 @@
+<button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">
+	<span class="sun" aria-hidden="true">☀</span>
+	<span class="moon" aria-hidden="true">☾</span>
+</button>
+
+<script>
+	const root = document.documentElement;
+	const button = document.querySelector<HTMLButtonElement>(".theme-toggle");
+
+	const applyTheme = (theme: "light" | "dark") => {
+		root.dataset.theme = theme;
+		button?.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} mode`);
+	};
+
+	const savedTheme = localStorage.getItem("bacolod-theme");
+	const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+	applyTheme(savedTheme === "dark" || savedTheme === "light" ? savedTheme : preferredTheme);
+
+	button?.addEventListener("click", () => {
+		const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+		localStorage.setItem("bacolod-theme", nextTheme);
+		applyTheme(nextTheme);
+	});
+</script>
+
+<style>
+	.theme-toggle {
+		display: grid;
+		width: 2.35rem;
+		height: 2.35rem;
+		border: 1px solid var(--line);
+		border-radius: 50%;
+		color: var(--ink);
+		background: var(--surface);
+		cursor: pointer;
+		place-items: center;
+	}
+
+	.theme-toggle:hover {
+		color: var(--paper);
+		background: var(--accent);
+	}
+
+	.moon,
+	:global(html[data-theme="dark"]) .sun {
+		display: none;
+	}
+
+	:global(html[data-theme="dark"]) .moon {
+		display: inline;
+	}
+</style>

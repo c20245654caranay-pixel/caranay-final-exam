@@ -1,0 +1,104 @@
+---
+import type { Landmark } from "../data/landmarks";
+
+interface Props {
+	landmark: Landmark;
+	index: number;
+}
+
+const { landmark, index } = Astro.props;
+---
+
+<article class="landmark-card">
+	<div class:list={["image-wrap", !landmark.image && "placeholder"]}>
+		{
+			landmark.image ? (
+				<img src={landmark.image} alt={landmark.name} loading="lazy" />
+			) : (
+				<span class="placeholder-mark" aria-hidden="true">BA</span>
+			)
+		}
+		<span class="card-number">0{index + 1}</span>
+	</div>
+	<p class="category">{landmark.category}</p>
+	<h2>{landmark.name}</h2>
+	<p>{landmark.description}</p>
+</article>
+
+<style>
+	.landmark-card {
+		padding-bottom: 1.5rem;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.image-wrap {
+		position: relative;
+		height: clamp(280px, 40vw, 450px);
+		overflow: hidden;
+		background: var(--surface-muted);
+	}
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 220ms ease;
+	}
+
+	.landmark-card:hover img {
+		transform: scale(1.025);
+	}
+
+	.placeholder {
+		display: grid;
+		background:
+			radial-gradient(circle at 20% 20%, rgba(255, 184, 45, 0.45) 0 5px, transparent 6px),
+			linear-gradient(135deg, var(--accent), #761248);
+		background-size: 42px 42px, auto;
+		place-items: center;
+	}
+
+	.placeholder-mark {
+		color: var(--paper);
+		font-family: Georgia, "Times New Roman", serif;
+		font-size: clamp(3rem, 8vw, 6rem);
+	}
+
+	.card-number {
+		position: absolute;
+		top: 1rem;
+		left: 1rem;
+		display: grid;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 50%;
+		color: var(--paper);
+		background: var(--accent);
+		font-family: Georgia, "Times New Roman", serif;
+		place-items: center;
+	}
+
+	.category {
+		margin: 1.35rem 0 0.45rem;
+		color: var(--accent);
+		font-size: 0.72rem;
+		font-weight: 800;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+
+	h2 {
+		margin: 0;
+		font-family: Georgia, "Times New Roman", serif;
+		font-size: clamp(1.65rem, 3vw, 2.4rem);
+		font-weight: 500;
+		line-height: 1.05;
+	}
+
+	p:last-child {
+		max-width: 560px;
+		margin: 0.75rem 0 0;
+		color: var(--muted);
+		line-height: 1.65;
+	}
+</style>

@@ -1,4 +1,9 @@
 ---
+import ContactForm from "../components/ContactForm.astro";
+import PageHeader from "../components/PageHeader.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import "../styles/global.css";
+
 const visitorInfo = [
 	{
 		title: "Getting here",
@@ -47,17 +52,16 @@ const officeHours = [
 				<a href="/festivals">Festivals</a>
 				<a class="active" href="/visit">Visits</a>
 			</nav>
+			<ThemeToggle />
 		</header>
 
 		<main>
-			<section class="page-hero">
-				<p class="kicker">Visitor guide & tourism desk</p>
-				<h1>Plan your<br /><em>Bacolod visit.</em></h1>
-				<p>
-					Find practical travel information, local tourism support, and a simple way
-					to send your questions before you arrive.
-				</p>
-			</section>
+			<PageHeader
+				kicker="Visitor guide & tourism desk"
+				title="Plan your"
+				emphasis="Bacolod visit."
+				description="Find practical travel information, local tourism support, and a simple way to send your questions before you arrive."
+			/>
 
 			<section class="visitor-info" aria-label="Practical visitor information">
 				{
@@ -95,21 +99,7 @@ const officeHours = [
 					</table>
 				</div>
 
-				<form>
-					<label>
-						Name
-						<input name="name" type="text" autocomplete="name" required />
-					</label>
-					<label>
-						Email
-						<input name="email" type="email" autocomplete="email" required />
-					</label>
-					<label>
-						How can we help?
-						<textarea name="message" rows="5" required></textarea>
-					</label>
-					<button type="submit">Send inquiry</button>
-				</form>
+				<ContactForm />
 			</section>
 		</main>
 
@@ -123,8 +113,8 @@ const officeHours = [
 <style>
 	:root {
 		font-family: Arial, Helvetica, sans-serif;
-		color: #211c23;
-		background: #fffaf2;
+		color: var(--ink);
+		background: var(--paper);
 	}
 
 	* {
@@ -136,7 +126,7 @@ const officeHours = [
 		min-width: 320px;
 		background:
 			radial-gradient(circle at 88% 8%, rgba(255, 184, 45, 0.22), transparent 27rem),
-			#fffaf2;
+			var(--paper);
 	}
 
 	a {
@@ -190,7 +180,7 @@ const officeHours = [
 	nav a:hover,
 	nav a.active,
 	footer a:hover {
-		color: #c72c78;
+		color: var(--accent);
 	}
 
 	main,
@@ -201,12 +191,12 @@ const officeHours = [
 
 	.page-hero {
 		padding: clamp(5rem, 10vw, 9rem) clamp(1.25rem, 4vw, 4rem);
-		border-top: 1px solid #c9c8bd;
+		border-top: 1px solid var(--line);
 	}
 
 	.kicker {
 		margin: 0 0 1.25rem;
-		color: #c72c78;
+		color: var(--accent);
 		font-size: 0.72rem;
 		font-weight: 800;
 		letter-spacing: 0.18em;
@@ -228,14 +218,14 @@ const officeHours = [
 	}
 
 	h1 em {
-		color: #c72c78;
+		color: var(--accent);
 		font-weight: 400;
 	}
 
 	.page-hero > p:last-child {
 		max-width: 680px;
 		margin: 2rem 0 0;
-		color: #50645d;
+		color: var(--muted);
 		font-size: clamp(1.05rem, 2vw, 1.25rem);
 		line-height: 1.75;
 	}
@@ -248,7 +238,7 @@ const officeHours = [
 
 	.visitor-info article {
 		padding: 1.5rem;
-		border-top: 1px solid #c9c8bd;
+		border-top: 1px solid var(--line);
 		border-right: 1px solid #c9c8bd;
 	}
 
@@ -257,7 +247,7 @@ const officeHours = [
 	}
 
 	.visitor-info article > span {
-		color: #c72c78;
+		color: var(--accent);
 		font-family: Georgia, "Times New Roman", serif;
 		font-size: 1.25rem;
 	}
@@ -269,7 +259,7 @@ const officeHours = [
 
 	.visitor-info p,
 	.desk-intro > p {
-		color: #50645d;
+		color: var(--muted);
 		line-height: 1.65;
 	}
 
@@ -283,7 +273,7 @@ const officeHours = [
 	}
 
 	.tourism-desk .kicker {
-		color: #ffb82d;
+		color: var(--highlight);
 	}
 
 	.desk-intro > p {
@@ -373,7 +363,7 @@ const officeHours = [
 		display: flex;
 		justify-content: space-between;
 		padding: 1.5rem clamp(1.25rem, 4vw, 4rem);
-		border-top: 1px solid #c6c7bc;
+		border-top: 1px solid var(--line);
 	}
 
 	footer p {
@@ -385,7 +375,7 @@ const officeHours = [
 	}
 
 	footer p span {
-		color: #c72c78;
+		color: var(--accent);
 	}
 
 	@media (max-width: 680px) {

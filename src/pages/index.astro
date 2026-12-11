@@ -1,37 +1,16 @@
 ---
+import ThemeToggle from "../components/ThemeToggle.astro";
+import { festivals } from "../data/festivals";
+import { landmarks } from "../data/landmarks";
+import "../styles/global.css";
+
 const destination = {
 	city: "Bacolod City",
 	province: "Negros Occidental",
 	description:
 		"Known as the City of Smiles, Bacolod blends gracious heritage, lively street culture, and a celebrated food scene.",
-	landmarks: [
-		{
-			name: "Negros Museum",
-			image: "/negros-museum.jpg",
-		},
-		{
-			name: "San Sebastian Cathedral",
-			image: "/san-sebastian-cathedral.jpg",
-		},
-		{
-			name: "Capitol Park & Lagoon",
-			image: "/capitol-park-lagoon.jpg",
-		},
-		{
-			name: "Pope John Paul II Tower",
-			image: "/pope-john-paul-tower.jpg",
-		},
-	],
-	festivals: [
-		{
-			name: "MassKara Festival",
-			image: "/masskara-feature.png",
-		},
-		{
-			name: "Panaad sa Negros",
-			image: "/panaad-festival.jpg",
-		},
-	],
+	landmarks,
+	festivals,
 };
 
 const history = [
@@ -118,6 +97,7 @@ const featuredHighlights = [
 				<a href="/festivals">Festivals</a>
 				<a href="/visit">Visits</a>
 			</nav>
+			<ThemeToggle />
 		</header>
 
 		<main id="top">
@@ -273,8 +253,8 @@ const featuredHighlights = [
 <style>
 	:root {
 		font-family: Arial, Helvetica, sans-serif;
-		color: #211c23;
-		background: #fffaf2;
+		color: var(--ink);
+		background: var(--paper);
 		font-synthesis: none;
 	}
 
@@ -291,7 +271,7 @@ const featuredHighlights = [
 		min-width: 320px;
 		background:
 			radial-gradient(circle at 88% 8%, rgba(255, 184, 45, 0.22), transparent 27rem),
-			#fffaf2;
+			var(--paper);
 	}
 
 	a {
@@ -344,7 +324,7 @@ const featuredHighlights = [
 
 	nav a:hover,
 	footer a:hover {
-		color: #c72c78;
+		color: var(--accent);
 	}
 
 	main,
@@ -385,7 +365,7 @@ const featuredHighlights = [
 
 	.kicker {
 		margin: 0 0 1.25rem;
-		color: #c72c78;
+		color: var(--accent);
 		font-size: 0.72rem;
 		font-weight: 800;
 		letter-spacing: 0.18em;
@@ -422,7 +402,7 @@ const featuredHighlights = [
 	.lead {
 		max-width: 520px;
 		margin: 2rem 0;
-		color: #50645d;
+		color: var(--muted);
 		font-size: clamp(1.05rem, 2vw, 1.25rem);
 		line-height: 1.75;
 	}
@@ -524,11 +504,11 @@ const featuredHighlights = [
 		grid-template-columns: 0.25fr 1.35fr 1fr 0.8fr;
 		gap: 2.5rem;
 		padding: clamp(4rem, 8vw, 7.5rem) clamp(1.25rem, 4vw, 4rem);
-		border-top: 1px solid #c9c8bd;
+		border-top: 1px solid var(--line);
 	}
 
 	.section-number {
-		color: #c72c78;
+		color: var(--accent);
 		font-family: Georgia, "Times New Roman", serif;
 		font-size: 4.5rem;
 		line-height: 1;
@@ -541,7 +521,7 @@ const featuredHighlights = [
 
 	.destination-heading > p:last-child {
 		margin: 0.7rem 0 0;
-		color: #6b756f;
+		color: var(--muted);
 		font-size: 0.9rem;
 		font-weight: 700;
 		letter-spacing: 0.12em;
@@ -550,7 +530,7 @@ const featuredHighlights = [
 
 	.detail-group h3 {
 		margin: 0 0 1.25rem;
-		color: #c72c78;
+		color: var(--accent);
 		font-size: 0.72rem;
 		letter-spacing: 0.16em;
 		text-transform: uppercase;
@@ -684,7 +664,7 @@ const featuredHighlights = [
 	}
 
 	.section-heading .kicker {
-		color: #ffb82d;
+		color: var(--highlight);
 	}
 
 	.photo-grid {
@@ -717,7 +697,7 @@ const featuredHighlights = [
 
 	.photo-grid figcaption > span {
 		grid-row: span 2;
-		color: #ffb82d;
+		color: var(--highlight);
 		font-family: Georgia, "Times New Roman", serif;
 		font-size: 1.35rem;
 	}
@@ -748,7 +728,7 @@ const featuredHighlights = [
 	.history-intro p:last-child {
 		max-width: 430px;
 		margin: 1.5rem 0 0;
-		color: #5d6d66;
+		color: var(--muted);
 		line-height: 1.7;
 	}
 
@@ -763,11 +743,11 @@ const featuredHighlights = [
 		grid-template-columns: 95px 1fr;
 		gap: 1.5rem;
 		padding: 1.5rem 0;
-		border-top: 1px solid #c6c7bc;
+		border-top: 1px solid var(--line);
 	}
 
 	.timeline time {
-		color: #c72c78;
+		color: var(--accent);
 		font-family: Georgia, "Times New Roman", serif;
 		font-size: 1.25rem;
 	}
@@ -781,7 +761,7 @@ const featuredHighlights = [
 
 	.timeline p {
 		margin: 0.5rem 0 0;
-		color: #5d6d66;
+		color: var(--muted);
 		line-height: 1.6;
 	}
 
@@ -789,7 +769,7 @@ const featuredHighlights = [
 		display: flex;
 		justify-content: space-between;
 		padding: 1.5rem clamp(1.25rem, 4vw, 4rem);
-		border-top: 1px solid #c6c7bc;
+		border-top: 1px solid var(--line);
 	}
 
 	footer p {
@@ -801,7 +781,7 @@ const featuredHighlights = [
 	}
 
 	footer p span {
-		color: #c72c78;
+		color: var(--accent);
 	}
 
 	@media (max-width: 820px) {
