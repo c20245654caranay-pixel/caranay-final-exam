@@ -15,9 +15,21 @@ const festivals = [
 		image:
 			"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Pannad_Festival_on_April_5th%2C_2014.jpg/1280px-Pannad_Festival_on_April_5th%2C_2014.jpg",
 	},
+	{
+		name: "Bacolaodiat Festival",
+		season: "January–February",
+		description:
+			"Bacolod's Chinese New Year celebration featuring lanterns, dragon dances, cultural performances, and Filipino-Chinese heritage.",
+		image: null,
+	},
 ];
 
 const calendar = [
+	{
+		month: "Jan–Feb",
+		event: "Bacolaodiat Festival",
+		detail: "Chinese New Year lanterns, dragon dances, and cultural performances",
+	},
 	{ month: "April", event: "Panaad sa Negros", detail: "Provincial culture and community showcase" },
 	{ month: "October", event: "MassKara Festival", detail: "Street dancing, masks, and city celebrations" },
 ];
@@ -69,9 +81,16 @@ const tips = [
 				{
 					festivals.map((festival, index) => (
 						<article>
-							<div class="image-wrap">
-								<img src={festival.image} alt={festival.name} loading="lazy" />
-								<span>0{index + 1}</span>
+							<div class:list={["image-wrap", !festival.image && "festival-pattern"]}>
+								{festival.image ? (
+									<img src={festival.image} alt={festival.name} loading="lazy" />
+								) : (
+									<div class="pattern-copy">
+										<span>新年</span>
+										<strong>Bacolaodiat</strong>
+									</div>
+								)}
+								<span class="card-number">0{index + 1}</span>
 							</div>
 							<p class="season">{festival.season}</p>
 							<h2>{festival.name}</h2>
@@ -242,7 +261,7 @@ const tips = [
 
 	.festival-grid {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: clamp(2rem, 5vw, 5rem);
 		padding: 0 clamp(1.25rem, 4vw, 4rem) clamp(5rem, 9vw, 8rem);
 	}
@@ -270,7 +289,7 @@ const tips = [
 		transform: scale(1.025);
 	}
 
-	.image-wrap span {
+	.card-number {
 		position: absolute;
 		top: 1rem;
 		left: 1rem;
@@ -282,6 +301,32 @@ const tips = [
 		background: #c72c78;
 		font-family: Georgia, "Times New Roman", serif;
 		place-items: center;
+	}
+
+	.festival-pattern {
+		display: grid;
+		background:
+			radial-gradient(circle at 20% 20%, rgba(255, 184, 45, 0.65) 0 4px, transparent 5px),
+			radial-gradient(circle at 80% 75%, rgba(255, 184, 45, 0.65) 0 4px, transparent 5px),
+			linear-gradient(135deg, #c72c78, #7d174e);
+		background-size: 42px 42px, 42px 42px, auto;
+		place-items: center;
+	}
+
+	.pattern-copy {
+		display: grid;
+		color: #fffaf2;
+		text-align: center;
+	}
+
+	.pattern-copy span {
+		font-size: clamp(2.5rem, 5vw, 5rem);
+	}
+
+	.pattern-copy strong {
+		font-family: Georgia, "Times New Roman", serif;
+		font-size: clamp(1.25rem, 2vw, 2rem);
+		font-weight: 500;
 	}
 
 	.season {
