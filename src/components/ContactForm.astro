@@ -1,18 +1,38 @@
-<form>
+<form id="contact-form">
 	<label>
-		Name
+		Your Name
 		<input name="name" type="text" autocomplete="name" required />
 	</label>
 	<label>
-		Email
+		Email Address
 		<input name="email" type="email" autocomplete="email" required />
 	</label>
 	<label>
-		How can we help?
+		Message
 		<textarea name="message" rows="5" required></textarea>
 	</label>
 	<button type="submit">Send inquiry</button>
+	<p class="form-status" role="status" aria-live="polite"></p>
 </form>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>("#contact-form");
+	const status = form?.querySelector<HTMLParagraphElement>(".form-status");
+
+	form?.addEventListener("submit", (event) => {
+		event.preventDefault();
+
+		if (!form.checkValidity()) {
+			form.reportValidity();
+			return;
+		}
+
+		if (status) {
+			status.textContent = "Thank you! Your inquiry has been received.";
+		}
+		form.reset();
+	});
+</script>
 
 <style>
 	form {
@@ -63,5 +83,12 @@
 	button:hover {
 		color: var(--paper);
 		background: transparent;
+	}
+
+	.form-status {
+		min-height: 1.25rem;
+		margin: 0;
+		color: var(--highlight);
+		font-size: 0.82rem;
 	}
 </style>
