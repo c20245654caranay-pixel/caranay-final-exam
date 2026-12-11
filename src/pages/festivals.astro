@@ -12,8 +12,7 @@ const festivals = [
 		season: "April",
 		description:
 			"A province-wide festival showcasing the culture, products, cuisine, and communities of Negros Occidental.",
-		image:
-			"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Pannad_Festival_on_April_5th%2C_2014.jpg/1280px-Pannad_Festival_on_April_5th%2C_2014.jpg",
+		image: "/panaad-festival.jpg",
 	},
 	{
 		name: "Bacolaodiat Festival",
@@ -95,7 +94,7 @@ const tips = [
 						<article>
 							<div class:list={["image-wrap", !festival.image && "festival-pattern"]}>
 								{festival.image ? (
-									<img src={festival.image} alt={festival.name} loading="lazy" />
+									<img src={festival.image} alt={festival.name} />
 								) : (
 									<div class="pattern-copy">
 										<span>新年</span>
@@ -122,7 +121,7 @@ const tips = [
 						festivals.map((festival, index) => (
 							<figure>
 								{festival.image ? (
-									<img src={festival.image} alt={festival.name} loading="lazy" />
+									<img src={festival.image} alt={festival.name} />
 								) : (
 									<div class="gallery-pattern">
 										<span>新年</span>
