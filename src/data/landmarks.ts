@@ -45,7 +45,7 @@ export const landmarks: Landmark[] = [
 		name: "Dizon-Ramos Museum",
 		description:
 			"A historic family home preserving local art, furniture, and stories from Bacolod.",
-		image: null,
+		image: "/dizon-ramos-museum.png",
 		category: "Museum",
 	},
 ];
