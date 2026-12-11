@@ -59,6 +59,17 @@ export async function POST(request) {
 		if (!response.ok) {
 			const details = await response.text();
 			console.error("Resend rejected the contact inquiry.", response.status, details);
+
+			if (response.status === 429) {
+				return jsonResponse(
+					{
+						error:
+							"Email service quota reached. Please try again in 24 hours or contact the site administrator.",
+					},
+					429,
+				);
+			}
+
 			return jsonResponse(
 				{ error: "Your message could not be sent. Please try again later." },
 				502,
