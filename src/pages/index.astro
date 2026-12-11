@@ -92,6 +92,12 @@ const photos = [
 		link: "https://commons.wikimedia.org/wiki/File:Negros_Museum_front_(Gatuslao,_Bacolod,_Negros_Occidental;_10-24-2022).jpg",
 	},
 ];
+
+const featuredHighlights = [
+	destination.landmarks[0],
+	destination.landmarks[1],
+	destination.festivals[0],
+];
 ---
 
 <!doctype html>
@@ -128,6 +134,26 @@ const photos = [
 					<a class="button" href="#destination">
 						Explore Bacolod <span aria-hidden="true">↓</span>
 					</a>
+				</div>
+			</section>
+
+			<section class="highlight-preview" aria-labelledby="highlight-title">
+				<div class="highlight-heading">
+					<p class="kicker">Featured highlights</p>
+					<h2 id="highlight-title">A glimpse of Bacolod</h2>
+				</div>
+
+				<div class="highlight-grid">
+					{
+						featuredHighlights.map((highlight, index) => (
+							<a href={index === 2 ? "#features" : "#destination"}>
+								<img src={highlight.image} alt="" loading="lazy" />
+								<span>0{index + 1}</span>
+								<strong>{highlight.name}</strong>
+								<small>{index === 2 ? "Festival" : "Landmark"}</small>
+							</a>
+						))
+					}
 				</div>
 			</section>
 
@@ -426,6 +452,78 @@ const photos = [
 		background: #fffaf2;
 	}
 
+	.highlight-preview {
+		padding: clamp(4rem, 8vw, 7.5rem) clamp(1.25rem, 4vw, 4rem);
+	}
+
+	.highlight-heading {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		margin-bottom: 2.25rem;
+	}
+
+	.highlight-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+
+	.highlight-grid a {
+		position: relative;
+		display: grid;
+		min-height: 330px;
+		align-content: end;
+		overflow: hidden;
+		padding: 1.35rem;
+		color: #fffaf2;
+		text-decoration: none;
+		isolation: isolate;
+	}
+
+	.highlight-grid a::after {
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		background: linear-gradient(180deg, transparent 35%, rgba(33, 28, 35, 0.9));
+		content: "";
+	}
+
+	.highlight-grid img {
+		position: absolute;
+		z-index: -2;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 220ms ease;
+	}
+
+	.highlight-grid a:hover img {
+		transform: scale(1.04);
+	}
+
+	.highlight-grid span {
+		color: #ffb82d;
+		font-family: Georgia, "Times New Roman", serif;
+		font-size: 1.15rem;
+	}
+
+	.highlight-grid strong {
+		margin-top: 0.35rem;
+		font-family: Georgia, "Times New Roman", serif;
+		font-size: clamp(1.35rem, 2.5vw, 2rem);
+		font-weight: 500;
+	}
+
+	.highlight-grid small {
+		margin-top: 0.35rem;
+		font-size: 0.68rem;
+		font-weight: 800;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+
 	.destination {
 		display: grid;
 		grid-template-columns: 0.25fr 1.35fr 1fr 0.8fr;
@@ -716,6 +814,14 @@ const photos = [
 			padding: 3rem 0;
 		}
 
+		.highlight-grid {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.highlight-grid a:last-child {
+			grid-column: span 2;
+		}
+
 		.destination {
 			grid-template-columns: 0.25fr 1fr;
 		}
@@ -763,6 +869,14 @@ const photos = [
 
 		h1 {
 			font-size: clamp(3.5rem, 17vw, 5.5rem);
+		}
+
+		.highlight-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.highlight-grid a:last-child {
+			grid-column: auto;
 		}
 
 		.destination {
