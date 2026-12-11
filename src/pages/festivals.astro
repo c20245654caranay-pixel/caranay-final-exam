@@ -112,6 +112,32 @@ const tips = [
 				}
 			</section>
 
+			<section class="festival-gallery" aria-labelledby="gallery-title">
+				<div class="gallery-heading">
+					<p class="kicker">Festival gallery</p>
+					<h2 id="gallery-title">Color, culture & celebration</h2>
+				</div>
+				<div class="photo-grid">
+					{
+						festivals.map((festival, index) => (
+							<figure>
+								{festival.image ? (
+									<img src={festival.image} alt={festival.name} loading="lazy" />
+								) : (
+									<div class="gallery-pattern">
+										<span>新年</span>
+									</div>
+								)}
+								<figcaption>
+									<span>0{index + 1}</span>
+									<strong>{festival.name}</strong>
+								</figcaption>
+							</figure>
+						))
+					}
+				</div>
+			</section>
+
 			<section class="calendar" aria-labelledby="calendar-title">
 				<div>
 					<p class="kicker">Plan your visit</p>
@@ -361,6 +387,70 @@ const tips = [
 		line-height: 1.65;
 	}
 
+	.festival-gallery {
+		padding: clamp(4rem, 9vw, 8rem) clamp(1.25rem, 4vw, 4rem);
+		color: #fffaf2;
+		background: #211c23;
+	}
+
+	.gallery-heading {
+		margin-bottom: 2rem;
+	}
+
+	.gallery-heading .kicker {
+		color: #ffb82d;
+	}
+
+	.photo-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+
+	.photo-grid figure {
+		margin: 0;
+	}
+
+	.photo-grid img,
+	.gallery-pattern {
+		display: block;
+		width: 100%;
+		height: clamp(250px, 35vw, 430px);
+		object-fit: cover;
+		background: #c72c78;
+	}
+
+	.gallery-pattern {
+		display: grid;
+		background:
+			radial-gradient(circle at 20% 20%, rgba(255, 184, 45, 0.65) 0 4px, transparent 5px),
+			radial-gradient(circle at 80% 75%, rgba(255, 184, 45, 0.65) 0 4px, transparent 5px),
+			linear-gradient(135deg, #c72c78, #7d174e);
+		background-size: 42px 42px, 42px 42px, auto;
+		color: #fffaf2;
+		font-size: clamp(3rem, 7vw, 6rem);
+		place-items: center;
+	}
+
+	.photo-grid figcaption {
+		display: flex;
+		align-items: baseline;
+		gap: 0.75rem;
+		padding-top: 0.85rem;
+	}
+
+	.photo-grid figcaption span {
+		color: #ffb82d;
+		font-family: Georgia, "Times New Roman", serif;
+		font-size: 1.1rem;
+	}
+
+	.photo-grid figcaption strong {
+		font-family: Georgia, "Times New Roman", serif;
+		font-size: 1.25rem;
+		font-weight: 500;
+	}
+
 	.calendar,
 	.tips {
 		display: grid;
@@ -456,6 +546,7 @@ const tips = [
 		}
 
 		.festival-grid,
+		.photo-grid,
 		.calendar,
 		.tips {
 			grid-template-columns: 1fr;
