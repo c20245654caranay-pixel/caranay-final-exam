@@ -38,7 +38,7 @@ export const landmarks: Landmark[] = [
 		name: "Bacolod Public Plaza",
 		description:
 			"A central gathering place known for its bandstand, trees, and community events.",
-		image: null,
+		image: "/bacolod-public-plaza.png",
 		category: "Public space",
 	},
 	{
