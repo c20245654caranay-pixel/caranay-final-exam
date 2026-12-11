@@ -1,0 +1,9 @@
+{
+  "name": "caranay-final-exam",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix my-astro-project run dev",
+    "build": "npm --prefix my-astro-project run build",
+    "preview": "npm --prefix my-astro-project run preview"
+  }
+}
