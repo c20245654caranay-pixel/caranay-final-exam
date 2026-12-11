@@ -24,6 +24,10 @@
 	const status = form?.querySelector<HTMLParagraphElement>(".form-status");
 	const submitButton = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
 
+	const setStatus = (message: string) => {
+		if (status) status.textContent = message;
+	};
+
 	form?.addEventListener("submit", (event) => {
 		event.preventDefault();
 
@@ -46,18 +50,27 @@
 			body: JSON.stringify(payload),
 		})
 			.then(async (response) => {
-				const result = await response.json();
+				const contentType = response.headers.get("content-type") || "";
+				const result = contentType.includes("application/json")
+					? await response.json()
+					: null;
+
 				if (!response.ok) {
-					throw new Error(result.error || "Unable to send your inquiry.");
+					throw new Error(
+						result?.error ||
+							(response.status === 404
+								? "The contact endpoint is unavailable. Redeploy the latest version."
+								: "Unable to send your inquiry."),
+					);
 				}
-				if (status) status.textContent = result.message;
+				if (!result?.message) {
+					throw new Error("The contact service returned an invalid response.");
+				}
+				setStatus(result.message);
 				form.reset();
 			})
 			.catch((error: unknown) => {
-				if (status) {
-					status.textContent =
-						error instanceof Error ? error.message : "Unable to send your inquiry.";
-				}
+				setStatus(error instanceof Error ? error.message : "Unable to send your inquiry.");
 			})
 			.finally(() => {
 				if (submitButton) {
