@@ -5,12 +5,38 @@ const destination = {
 	description:
 		"Known as the City of Smiles, Bacolod blends gracious heritage, lively street culture, and a celebrated food scene.",
 	landmarks: [
-		"Negros Museum",
-		"San Sebastian Cathedral",
-		"Capitol Park & Lagoon",
-		"Pope John Paul II Tower",
+		{
+			name: "Negros Museum",
+			image:
+				"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Negros_Museum_front_%28Gatuslao%2C_Bacolod%2C_Negros_Occidental%3B_10-24-2022%29.jpg/1280px-Negros_Museum_front_%28Gatuslao%2C_Bacolod%2C_Negros_Occidental%3B_10-24-2022%29.jpg",
+		},
+		{
+			name: "San Sebastian Cathedral",
+			image:
+				"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/San_Sebastian_Cathedral_-_Bacolod_City.jpg/1280px-San_Sebastian_Cathedral_-_Bacolod_City.jpg",
+		},
+		{
+			name: "Capitol Park & Lagoon",
+			image:
+				"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Negros_Occidental_Capitol_Park_and_Lagoon%2C_Lacson_Street_top_view_%28Bacolod%2C_Negros_Occidental%3B_10-25-2022%29.jpg/1280px-Negros_Occidental_Capitol_Park_and_Lagoon%2C_Lacson_Street_top_view_%28Bacolod%2C_Negros_Occidental%3B_10-25-2022%29.jpg",
+		},
+		{
+			name: "Pope John Paul II Tower",
+			image:
+				"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Pope_John_Paul_II_Tower.jpg/1280px-Pope_John_Paul_II_Tower.jpg",
+		},
 	],
-	festivals: ["MassKara Festival", "Panaad sa Negros"],
+	festivals: [
+		{
+			name: "MassKara Festival",
+			image: "/masskara-feature.png",
+		},
+		{
+			name: "Panaad sa Negros",
+			image:
+				"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Pannad_Festival_on_April_5th%2C_2014.jpg/1280px-Pannad_Festival_on_April_5th%2C_2014.jpg",
+		},
+	],
 };
 
 const history = [
@@ -129,14 +155,28 @@ const photos = [
 				<div class="detail-group">
 					<h3>Landmarks</h3>
 					<ul>
-						{destination.landmarks.map((landmark) => <li>{landmark}</li>)}
+						{
+							destination.landmarks.map((landmark) => (
+								<li>
+									<img src={landmark.image} alt="" loading="lazy" />
+									<span>{landmark.name}</span>
+								</li>
+							))
+						}
 					</ul>
 				</div>
 
 				<div class="detail-group festivals">
 					<h3>Festivals</h3>
 					<ul>
-						{destination.festivals.map((festival) => <li>{festival}</li>)}
+						{
+							destination.festivals.map((festival) => (
+								<li>
+									<img src={festival.image} alt="" loading="lazy" />
+									<span>{festival.name}</span>
+								</li>
+							))
+						}
 					</ul>
 				</div>
 			</section>
@@ -464,9 +504,25 @@ const photos = [
 	}
 
 	.detail-group li {
+		display: flex;
+		align-items: center;
+		gap: 0.85rem;
 		padding-bottom: 0.8rem;
 		border-bottom: 1px solid #cacbc1;
 		line-height: 1.35;
+	}
+
+	.detail-group li img {
+		width: 76px;
+		height: 58px;
+		flex: 0 0 auto;
+		border-radius: 0.25rem;
+		object-fit: cover;
+		background: #dce1db;
+	}
+
+	.detail-group li span {
+		min-width: 0;
 	}
 
 	.festivals li {
