@@ -11,6 +11,10 @@
 		Message
 		<textarea name="message" rows="5" required></textarea>
 	</label>
+	<label class="honeypot" aria-hidden="true">
+		Website
+		<input name="website" type="text" tabindex="-1" autocomplete="off" />
+	</label>
 	<button type="submit">Send inquiry</button>
 	<p class="form-status" role="status" aria-live="polite"></p>
 </form>
@@ -18,6 +22,7 @@
 <script>
 	const form = document.querySelector<HTMLFormElement>("#contact-form");
 	const status = form?.querySelector<HTMLParagraphElement>(".form-status");
+	const submitButton = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
 
 	form?.addEventListener("submit", (event) => {
 		event.preventDefault();
@@ -27,10 +32,39 @@
 			return;
 		}
 
-		if (status) {
-			status.textContent = "Thank you! Your inquiry has been received.";
+		const formData = new FormData(form);
+		const payload = Object.fromEntries(formData.entries());
+
+		if (submitButton) {
+			submitButton.disabled = true;
+			submitButton.textContent = "Sending...";
 		}
-		form.reset();
+
+		fetch("/api/contact", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify(payload),
+		})
+			.then(async (response) => {
+				const result = await response.json();
+				if (!response.ok) {
+					throw new Error(result.error || "Unable to send your inquiry.");
+				}
+				if (status) status.textContent = result.message;
+				form.reset();
+			})
+			.catch((error: unknown) => {
+				if (status) {
+					status.textContent =
+						error instanceof Error ? error.message : "Unable to send your inquiry.";
+				}
+			})
+			.finally(() => {
+				if (submitButton) {
+					submitButton.disabled = false;
+					submitButton.textContent = "Send inquiry";
+				}
+			});
 	});
 </script>
 
@@ -69,6 +103,15 @@
 		outline: none;
 	}
 
+	.honeypot {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
 	button {
 		width: fit-content;
 		padding: 0.9rem 1.25rem;
@@ -85,6 +128,11 @@
 	button:hover {
 		color: var(--paper);
 		background: var(--accent);
+	}
+
+	button:disabled {
+		cursor: wait;
+		opacity: 0.65;
 	}
 
 	.form-status {
