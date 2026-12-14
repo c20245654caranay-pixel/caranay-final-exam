@@ -1,6 +1,5 @@
-<button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">
-	<span class="sun" aria-hidden="true">☀</span>
-	<span class="moon" aria-hidden="true">☾</span>
+<button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+	Dark mode
 </button>
 
 <script>
@@ -9,7 +8,12 @@
 
 	const applyTheme = (theme: "light" | "dark") => {
 		root.dataset.theme = theme;
-		button?.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} mode`);
+		const label = theme === "dark" ? "Light mode" : "Dark mode";
+		if (button) {
+			button.textContent = label;
+			button.setAttribute("aria-label", `Switch to ${label.toLowerCase()}`);
+			button.title = `Switch to ${label.toLowerCase()}`;
+		}
 	};
 
 	const savedTheme = localStorage.getItem("bacolod-theme");
@@ -25,15 +29,20 @@
 
 <style>
 	.theme-toggle {
-		display: grid;
-		width: 2.35rem;
-		height: 2.35rem;
+		display: inline-flex;
+		min-height: 2.35rem;
+		padding: 0.55rem 0.85rem;
 		border: 1px solid var(--line);
-		border-radius: 50%;
+		border-radius: 999px;
 		color: var(--ink);
 		background: var(--surface);
 		cursor: pointer;
-		place-items: center;
+		align-items: center;
+		justify-content: center;
+		font: inherit;
+		font-size: 0.875rem;
+		font-weight: 600;
+		white-space: nowrap;
 	}
 
 	.theme-toggle:hover {
@@ -41,12 +50,4 @@
 		background: var(--accent);
 	}
 
-	.moon,
-	:global(html[data-theme="dark"]) .sun {
-		display: none;
-	}
-
-	:global(html[data-theme="dark"]) .moon {
-		display: inline;
-	}
 </style>
